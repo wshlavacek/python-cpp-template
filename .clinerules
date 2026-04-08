@@ -1,0 +1,59 @@
+This repository is a Python-first scientific computing project with optional C++ components.
+
+If this repo is a fresh copy of the template, run `python3 scripts/init_template.py`
+before making structural edits.
+
+Core rules:
+- Use Python 3.12 only.
+- Use uv for dependency management, virtual environments, and command execution.
+- Never suggest pip, virtualenv, poetry, or conda unless explicitly asked.
+- Assume the repo-local .venv is active via direnv.
+- Keep Python source under src/python_cpp_template/.
+- Keep tests under tests/.
+- Prefer small, composable modules over monolithic files.
+- Prefer explicit imports and straightforward control flow.
+- Do not add unnecessary abstractions.
+
+Python tooling rules:
+- Format and lint with Ruff.
+- Type checking uses mypy, but do not add noisy type annotations just for appearances.
+- Write pytest-style tests.
+- When adding a dependency, use uv add for runtime deps and uv add --dev for dev deps.
+- Do not edit pyproject.toml by hand to add dependencies if uv can do it directly.
+
+Code style rules:
+- Target line length is 100.
+- Prefer clear names over comments.
+- Avoid cleverness.
+- Avoid hidden global state.
+- Keep functions focused and testable.
+- Use pathlib instead of raw string paths in Python when practical.
+
+Testing rules:
+- Add or update tests for non-trivial behavior changes.
+- Prefer deterministic unit tests.
+- Avoid network access in tests unless explicitly required.
+- Avoid filesystem side effects outside temporary directories.
+
+C++ rules:
+- Put C++ sources under cpp/.
+- Build with CMake + Ninja.
+- Keep C++ simple and standards-compliant.
+- Use clang-format formatting.
+- Do not introduce extra third-party C++ dependencies without justification.
+
+Environment rules:
+- Respect .envrc and repo-local environment variables.
+- Assume PYTHONPATH may include src/.
+- Do not rely on globally installed Python packages or tools.
+
+When generating commands:
+- Prefer uv run <command> for Python tooling.
+- Prefer cmake --preset debug and cmake --build --preset debug for C++ work.
+- Prefer `python3 scripts/init_template.py` to rename the repo/package on a fresh copy.
+- Keep commands copy-pasteable on macOS and Linux shells.
+
+When editing files:
+- Preserve existing structure unless there is a strong reason to change it.
+- Make the minimum coherent change.
+- If introducing a new config file, keep it minimal and justified.
